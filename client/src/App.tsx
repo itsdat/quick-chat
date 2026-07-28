@@ -19,7 +19,7 @@ export default function App() {
   }
   return (
     <div
-      className={`${themeName === "dark" ? "bg-[url('./src/assets/bgImage.svg')]" : "bg-[url('./src/assets/bgImageLight.svg')]"} bg-size-[60%] bg-white dark:bg-[#06010f] transition-colors duration-300 bg-no-repeat bg-center h-screen`}
+      className={`${themeName === "dark" ? "bg-[url('/bgImage.svg')]" : "bg-[url('/bgImageLight.svg')]"} bg-size-[60%] bg-white dark:bg-[#06010f] transition-colors duration-300 bg-no-repeat bg-center h-screen`}
     >
       <ThemeSync />
       <Routes>
