@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+@custom-variant dark (&:where(.dark, .dark *));
+
+* {
+    font-family: "Outfit", sans-serif;
+}
+
+::-webkit-scrollbar{
+    display: none;
+}
+
+@theme {
+  /* Khai báo tên class và tham số animation */
+  --animate-flash: flash 1.5s infinite linear;
+
+  /* Định nghĩa keyframes di chuyển luồng sáng từ trái qua phải */
+  @keyframes flash {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+}
