@@ -15,7 +15,7 @@ interface ThemeStore {
 export const useThemeStore = create<ThemeStore>()(
   persist(
     (set) => ({
-      themeName: "dark",
+      themeName: "light",
       toggleTheme: () =>
         set((state) => ({
           themeName: state.themeName === "dark" ? "light" : "dark",
@@ -29,6 +29,6 @@ export const useThemeStore = create<ThemeStore>()(
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true);
       },
-    }
-  )
+    },
+  ),
 );
