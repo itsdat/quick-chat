@@ -39,21 +39,19 @@ io.on("connection", (socket) => {
 app.use(express.json({ limit: "4mb" }));
 app.use(cors());
 
-
-
-
-
-
 app.use("/api/status", (req, res) => res.send("Server is live"));
 app.use("/api/v1", mainRouter);
 
 // Connect to MongoDB
 await connectDB();
 
-if(process.env.NODE_ENV !== 'production'){
-  const PORT = process.env.PORT || 8000;
-  server.listen(PORT, () => console.log(`✅ Server is running on PORT: ${PORT}`));
-}
+// if(process.env.NODE_ENV !== 'production'){
+//   const PORT = process.env.PORT || 8000;
+//   server.listen(PORT, () => console.log(`✅ Server is running on PORT: ${PORT}`));
+// }
 
-// Export server for vercel
-export default server;
+// // Export server for vercel
+// export default server;
+
+const PORT = process.env.PORT || 8000;
+server.listen(PORT, () => console.log(`✅ Server is running on PORT: ${PORT}`));
